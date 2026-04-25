@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Lanmma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Tokens ── */
+    :root {
+      --bg:        #FAFAF8;
+      --surface:   #FFFFFF;
+      --border:    #E8E6E0;
+      --border-md: #D4D1C9;
+      --text-1:    #1A1917;
+      --text-2:    #5C5A55;
+      --text-3:    #9C9A96;
+      --accent:    #2563EB;
+      --accent-bg: #EFF6FF;
+      --accent-txt:#1E40AF;
+      --warn-bg:   #FFFBEB;
+      --warn-txt:  #92400E;
+      --warn-brd:  #FDE68A;
+      --ok-bg:     #F0FDF4;
+      --ok-txt:    #166534;
+      --no-bg:     #FEF2F2;
+      --no-txt:    #991B1B;
+      --font-serif:'DM Serif Display', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+      --radius:    10px;
+      --radius-sm: 6px;
+    }
+
+    /* ── Base ── */
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.8em;
+      background: var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-2);
+    }
+    strong { font-weight: 500; }
+
+    /* ── Layout ── */
+    .page-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      margin-bottom: 56px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar-icon {
+      width: 32px; height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      /* Replace with your extension icon */
+    }
+    .topbar-icon svg { width: 18px; height: 18px; fill: #fff; }
+    .topbar-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-1);
+    }
+    .topbar-sep { flex: 1; }
+    .topbar-badge {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    /* ── Hero ── */
+    .hero { margin-bottom: 56px; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-txt);
+      background: var(--accent-bg);
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-1);
+      margin-bottom: 16px;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-3);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--border-md); }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 48px;
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 12px;
+    }
+    .toc ol {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 24px;
+    }
+    @media (max-width: 520px) { .toc ol { grid-template-columns: 1fr; } }
+    .toc li { counter-increment: toc-counter; }
+    .toc a {
+      font-size: 14px;
+      color: var(--text-2);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .toc a::before {
+      content: counter(toc-counter, decimal-leading-zero);
+      font-size: 11px;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .toc a:hover { color: var(--accent); text-decoration: none; }
+    .toc ol { counter-reset: toc-counter; }
+
+    /* ── Sections ── */
+    .section {
+      margin-bottom: 48px;
+      scroll-margin-top: 24px;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-num {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+      padding-top: 6px;
+      min-width: 24px;
+    }
+    .section-title-wrap { flex: 1; }
+    .section h2 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text-1);
+      line-height: 1.3;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    .section-body { padding-left: 38px; }
+    @media (max-width: 520px) { .section-body { padding-left: 0; } }
+
+    p { margin-bottom: 14px; color: var(--text-2); font-size: 15px; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Callout boxes ── */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .callout-info {
+      background: var(--accent-bg);
+      border-left: 3px solid var(--accent);
+      color: var(--accent-txt);
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 3px solid #F59E0B;
+      color: var(--warn-txt);
+      border: 1px solid var(--warn-brd);
+      border-left: 3px solid #F59E0B;
+    }
+
+    /* ── Tags ── */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-right: 4px;
+    }
+    .tag-yes { background: var(--ok-bg); color: var(--ok-txt); }
+    .tag-no  { background: var(--no-bg); color: var(--no-txt); }
+    .tag-opt { background: var(--warn-bg); color: var(--warn-txt); }
+
+    /* ── Data table ── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 16px 0;
+    }
+    .data-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-md);
+    }
+    .data-table td {
+      padding: 10px 12px;
+      color: var(--text-2);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: var(--bg); }
+
+    /* ── Permission cards ── */
+    .perm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    @media (max-width: 520px) { .perm-grid { grid-template-columns: 1fr; } }
+    .perm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .perm-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-1);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .perm-desc { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+
+    /* ── Checklist ── */
+    .checklist { list-style: none; margin: 14px 0; }
+    .checklist li {
+      display: flex;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text-2);
+      margin-bottom: 8px;
+      align-items: flex-start;
+    }
+    .check-icon {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .check-ok  { background: var(--ok-bg); color: var(--ok-txt); }
+    .check-no  { background: var(--no-bg); color: var(--no-txt); }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-top: 16px;
+    }
+    .contact-avatar {
+      width: 44px; height: 44px;
+      background: var(--accent-bg);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .contact-info p { margin-bottom: 4px; font-size: 14px; }
+    .contact-info strong { color: var(--text-1); }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
+    /* ── Placeholder highlight ── */
+    .ph {
+      background: #FEF9C3;
+      color: #713F12;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-style: italic;
+    }
+
+    /* ── Divider ── */
+    hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+    /* ── Fade in ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero, .toc, .section {
+      animation: fadeUp 0.5s ease both;
+    }
+    .toc   { animation-delay: 0.05s; }
+    .section:nth-child(1)  { animation-delay: 0.08s; }
+    .section:nth-child(2)  { animation-delay: 0.11s; }
+    .section:nth-child(3)  { animation-delay: 0.14s; }
+    .section:nth-child(4)  { animation-delay: 0.17s; }
+    .section:nth-child(5)  { animation-delay: 0.20s; }
+    .section:nth-child(6)  { animation-delay: 0.23s; }
+    .section:nth-child(7)  { animation-delay: 0.26s; }
+    .section:nth-child(8)  { animation-delay: 0.29s; }
+    .section:nth-child(9)  { animation-delay: 0.32s; }
+    .section:nth-child(10) { animation-delay: 0.35s; }
+  </style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- ── Top bar ── -->
+  <div class="topbar">
+    <div class="topbar-icon">
+      <!-- Lanmma Logo -->
+      <svg viewBox="0 0 75 88" xmlns="http://www.w3.org/2000/svg" width="28" height="33" fill="currentColor">
+        <path d="M40.27 86.768q-4.8-1.2-8.64-4.8-3.72-3.6-4.8-7.44-.12-1.56-.36-4.08-.12-2.52-.12-4.68.12-2.16.36-2.52.36-.24.36-1.44-.12-.48.12-1.56l.72-2.4q.6-1.44.6-2.28 0-.96-.12-1.44l.36-.72q.36-.84.84-1.32.72-.72.6-1.44v-.72q-.12-.48.24-1.32t.72-1.32q.24-.24.6-.96l.48-.84q0-.36.48-1.92.6-1.56 1.32-3.36.72-1.92 1.32-3.48.72-1.56 1.08-2.04v-.24q.48-1.2 1.32-2.52.12-.6.6-1.92.48-1.44 1.08-2.76 1.32-2.88 3.24-6.48 2.04-3.72 4.32-7.32 2.28-3.72 4.32-6.6 2.16-3 3.72-4.44 2.04-2.28 3.24-2.4t3 1.68q.84.84 1.2 2.04t.24 2.16q0 .84-.48.96-.84.48-2.52 2.76-1.68 2.16-3.84 5.16-2.04 3-4.08 6.24-1.92 3.12-3.36 5.64-1.56 3.48-2.88 6.12l-1.32 2.52q-.12.36-.24.6l-.24.48q-1.8 3.72-3 6.84-1.2 3-2.4 6.36-.72.84-.84 1.68l-.12.84q-.24-.12-.36.6-.12.6-.48 1.44-.6.48-.72 1.56-.12.96-.12 1.92-.84 2.16-1.56 5.28-.72 3-1.08 5.88-.24 2.76-.12 4.32.24 2.04 2.04 3.72 1.92 1.56 4.56 2.64 1.32.48 2.28.84.96.24 1.8.24.96.12 2.4 0 1.56-.24 4.2-.72h-.12q1.56-.24 3.24-.6 1.8-.48 3.36-.84 1.44-.24 2.76-.48 1.32-.36 2.04-.6 2.64-.72 3.84-.96 1.2-.36 1.8.12t.84 1.2q.24.6-.12 1.68-.24.6-1.92 1.8-1.68 1.08-4.08 2.16-2.28 1.08-4.56 1.8-2.4 1.08-5.76 1.68-3.24.6-6.36.6-3 0-4.92-.6"/>
+        <path d="M60.18 46.368c1.395.125 2.83.402 4.432.763.706.16 1.448.34 2.244.602l-.805-.189c.674.105 1.37.221 2.07.386.587.139 1.128.59 1.682.925q.346.208.693.412l-.267-.032c.467.31 1.074.602 1.67.967a6 6 0 0 1 1.489 1.33c.765.945.928 2.319.803 3.753-.048.56-.233 1.092-.357 1.636-.163.717-.547 1.123-.999 1.03-.641-.132-1.364-.312-1.925-.824a4.4 4.4 0 0 0-1.283-.803c-.04-.019-.182-.006-.222-.027-.449-.274-.926-.454-1.395-.683-.217-.106-.435-.206-.693-.328-.76-.343-1.508-.683-2.26-1.016-.055-.029-.25-.032-.3-.07a9 9 0 0 0-.792-.514c-.386-.223-.819-.367-1.257-.492-1.52-.434-3.111-.943-4.746-1.098-1.634-.153-3.279.044-4.995.378-1.341.299-2.674.788-3.94 1.392-.373.18-.77.123-1.141.186-.106.018-.23-.024-.312.068-.384.441-.575-.107-.815-.266-.16-.108-.28-.373-.393-.556-.023-.432-.052-.9-.093-1.366-.009-.087-.05-.219-.043-.24.353-.815.544-2.25 1.457-2.533.269-.08.523-.413.797-.585.569-.355 1.15-.724 1.747-.979a15 15 0 0 1 2.36-.785c.538-.131 1.08-.197 1.624-.254q.219-.03.436-.066c.564-.089 1.13-.193 1.691-.23.287-.02.557.161.847.162.973.003 1.978-.142 2.99-.054"/>
+        <path d="M11.879 42.694c1.014.081 2.093.289 3.238.493.127-.031.504.16.635.146l.187.06c1.011.315 2.045.569 3.048.97.453.18.82.663 1.22 1.029.616.561 1.262 1.078 1.838 1.739q.17.194.324.428l-.342-.07c.162.296.346.647.556 1.036.54.957.733 2.324.616 3.76-.04.56-.2 1.092-.324 1.635-.155.715-.592 1.122-1.166.986a7 7 0 0 1-.654-.189c-.105-.062-.498-.044-.594-.12-.338-.221-.66-.503-.872-.933-.465-.947-1.172-1.262-1.83-1.736-.168-.123-.34-.24-.54-.382-.851-.578-1.663-1.157-2.484-1.7a5 5 0 0 0-.807-.422l.179.04-.282-.076c-1.308-.342-2.632-.812-4.018-.968-1.382-.158-2.8-.009-4.416.119-1.048.221-2.092.713-3.087 1.333-.295.184-.591.134-.89.2-.085.02-.183-.021-.253.071-.331.443-.476-.106-.697-.27C.315 49.761.2 49.491.07 49.3a82 82 0 0 0-.032-1.373c-.002-.088-.047-.224-.035-.244.48-.78.663-2.208 1.443-2.487.228-.08.451-.412.69-.585.492-.356 1.003-.726 1.54-.972a9 9 0 0 1 2.196-.692c.525-.092 1.062-.102 1.616-.079q.153-.021.304-.047c.408-.07.819-.164 1.224-.197.206-.018.38.162.594.162.714.003 1.486-.154 2.269-.091"/>
+      </svg>
+    </div>
+    <span class="topbar-name">Lanmma</span>
+    <span class="topbar-sep"></span>
+    <span class="topbar-badge">Privacy Policy</span>
+  </div>
+
+  <!-- ── Hero ── -->
+  <div class="hero">
+    <span class="hero-tag">Chrome Extension</span>
+    <h1>Privacy Policy</h1>
+    <div class="hero-meta">
+      <span>Last updated: <strong>April 25, 2026</strong></span>
+      <span class="dot"></span>
+      <span>Effective date: <strong>April 25, 2026</strong></span>
+      <span class="dot"></span>
+      <span>Version <strong>1.0</strong></span>
+    </div>
+  </div>
+
+  <!-- ── Intro callout ── -->
+  <div class="callout callout-info" style="margin-bottom:40px;">
+    <strong>Summary:</strong> <strong>Lanmma</strong> is built with your privacy in mind.
+    We collect minimal data — stored entirely on your device — and we never sell it.
+    This document explains exactly what we do (and don't do) with your information.
+  </div>
+
+  <!-- ── Table of contents ── -->
+  <div class="toc">
+    <div class="toc-title">Table of contents</div>
+    <ol>
+      <li><a href="#s1">What this extension does</a></li>
+      <li><a href="#s2">Data we collect</a></li>
+      <li><a href="#s3">How we use your data</a></li>
+      <li><a href="#s4">Permissions & why we need them</a></li>
+      <li><a href="#s5">Third-party services</a></li>
+      <li><a href="#s6">Data storage & security</a></li>
+      <li><a href="#s7">Your rights</a></li>
+      <li><a href="#s8">Children's privacy</a></li>
+      <li><a href="#s9">Changes to this policy</a></li>
+      <li><a href="#s10">Contact us</a></li>
+    </ol>
+  </div>
+
+  <!-- ═══════════════════════════════ SECTIONS ═══════════════════════════════ -->
+
+  <!-- 01 -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div class="section-title-wrap">
+        <h2>What this extension does</h2>
+        <p class="section-sub">Purpose & scope of the extension</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>
+        <strong>Lanmma</strong> is a Chrome browser extension developed by
+        <strong>Mohamed Saeed</strong>. Its primary purpose is to help users learn languages
+        naturally from YouTube by clicking any word in the video captions to receive
+        instant AI-powered translation, contextual analysis, synonyms, usage examples, and pronunciation.
+      </p>
+      <p>
+        This Privacy Policy applies to the Lanmma Extension. By installing or using the Extension, you agree to
+        the practices described in this policy.
+      </p>
+      <!-- <p>
+        Source code and support:
+        <a href="https://github.com/MoSaeed450/Lanmma" target="_blank">github.com/MoSaeed450/Lanmma</a>
+      </p> -->
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div class="section-title-wrap">
+        <h2>Data we collect</h2>
+        <p class="section-sub">What information the extension accesses or stores</p>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data type</th>
+            <th>Collected?</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Personal information</strong><br><small>(name, email, address)</small></td>
+            <td><span class="tag tag-no">✗ No</span></td>
+            <td>We do not collect any personally identifiable information. No account creation is required to use the Extension.</td>
+          </tr>
+          <tr>
+            <td><strong>Browsing history</strong></td>
+            <td><span class="tag tag-no">✗ No</span></td>
+            <td>
+              The Extension does not store or transmit your browsing history.
+              It reads the URL of the currently active tab <em>only</em> to detect whether you are
+              on a YouTube watch page (<code>youtube.com/watch</code>), and this check is performed
+              locally — no URL data is ever sent anywhere.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>API Keys (user-provided)</strong></td>
+            <td><span class="tag tag-yes">✓ Yes</span></td>
+            <td>
+              Your Google Gemini API key (required) and ElevenLabs API key (optional) are stored
+              locally using Chrome's <code>chrome.storage.local</code> API.
+              They are <strong>never</strong> transmitted to the developer or any third party other
+              than the respective API services (Google and ElevenLabs) when you actively use a feature.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>User preferences &amp; saved words</strong></td>
+            <td><span class="tag tag-yes">✓ Yes</span></td>
+            <td>
+              Your settings (language, theme, performance mode) and your saved vocabulary library
+              (word, translation, video reference, timestamp) are stored locally using
+              <code>chrome.storage.local</code>. This data never leaves your device.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Video transcript &amp; clicked words</strong></td>
+            <td><span class="tag tag-opt">Processed</span></td>
+            <td>
+              When you click a word in the captions, the word and a short surrounding transcript
+              excerpt (up to ~1,200 characters) are sent to the <strong>Google Gemini API</strong>
+              for analysis. This data is sent solely to generate a response and is subject to
+              <a href="https://ai.google.dev/terms" target="_blank">Google's API Terms of Service</a>.
+              The developer does not receive or store this data.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Usage / analytics data</strong></td>
+            <td><span class="tag tag-no">✗ No</span></td>
+            <td>We do not collect any analytics, crash reports, or usage statistics.</td>
+          </tr>
+          <tr>
+            <td><strong>Payment data</strong></td>
+            <td><span class="tag tag-no">✗ No</span></td>
+            <td>The Extension is free and does not process any payments.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-info" style="margin-top:16px;">
+        <strong>Bottom line:</strong> The developer receives zero data from your usage.
+        All storage is local on your device, and API calls go directly from your browser
+        to the respective service (Google / ElevenLabs) using your own API key.
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <div class="section-title-wrap">
+        <h2>How we use your data</h2>
+        <p class="section-sub">Purposes for processing any collected information</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>Any data that is stored or processed is used <strong>only</strong> for the following purposes:</p>
+      <ul class="checklist">
+        <li><span class="check-icon check-ok">✓</span>To provide and operate the core features of the Extension (word analysis, translation, pronunciation)</li>
+        <li><span class="check-icon check-ok">✓</span>To remember your preferences and saved vocabulary across browser sessions</li>
+        <li><span class="check-icon check-ok">✓</span>To send your clicked word and its transcript context to the Google Gemini API for AI analysis, using your own API key</li>
+        <li><span class="check-icon check-ok">✓</span>To send a word to ElevenLabs or Google Translate for pronunciation, if you trigger the audio feature</li>
+      </ul>
+      <p style="margin-top:16px;">We explicitly <strong>do not</strong>:</p>
+      <ul class="checklist">
+        <li><span class="check-icon check-no">✗</span>Sell, rent, or share your data with any third party</li>
+        <li><span class="check-icon check-no">✗</span>Use your data for advertising or targeted marketing</li>
+        <li><span class="check-icon check-no">✗</span>Build profiles about you or track your behavior across websites</li>
+        <li><span class="check-icon check-no">✗</span>Collect analytics or usage statistics</li>
+        <li><span class="check-icon check-no">✗</span>Receive or store any data on the developer's servers — no backend exists</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <div class="section-title-wrap">
+        <h2>Permissions & why we need them</h2>
+        <p class="section-sub">Chrome extension manifest permissions explained</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>
+        Lanmma requests only the permissions strictly required for its core functionality.
+        Below is a plain-language explanation of every permission in our
+        <code>manifest.json</code>.
+      </p>
+
+      <div class="perm-grid">
+
+        <div class="perm-card">
+          <div class="perm-name"><code>activeTab</code></div>
+          <p class="perm-desc">
+            Allows the Extension to interact with the currently active YouTube tab
+            when you click the toggle button. Used to inject the caption overlay
+            and read the page URL to detect watch pages.
+          </p>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-name"><code>storage</code></div>
+          <p class="perm-desc">
+            Used to save your API keys, selected language, theme, performance mode,
+            and saved vocabulary library locally in your browser via
+            <code>chrome.storage.local</code>. No data is sent to any server.
+          </p>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-name"><code>tabs</code></div>
+          <p class="perm-desc">
+            Used for three specific actions only:
+            (1) opening the one-time onboarding page after installation,
+            (2) opening Google AI Studio when you use the optional Auto Setup feature,
+            (3) navigating back to a saved video from your vocabulary library.
+          </p>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-name"><code>https://www.youtube.com/*</code></div>
+          <p class="perm-desc">
+            Required to inject the caption overlay and intercept YouTube's subtitle
+            network requests so the transcript can be read and synchronized locally.
+            No YouTube data is transmitted to external servers by Lanmma.
+          </p>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-name"><code>https://generativelanguage.googleapis.com/*</code></div>
+          <p class="perm-desc">
+            Required to send word analysis and translation requests directly from
+            your browser to the Google Gemini API using your own API key.
+          </p>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-name"><code>https://api.elevenlabs.io/*</code></div>
+          <p class="perm-desc">
+            Required for the optional premium text-to-speech feature. Only used
+            if you provide an ElevenLabs API key and trigger audio playback.
+          </p>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-name"><code>https://translate.google.com/*</code></div>
+          <p class="perm-desc">
+            Used as a free text-to-speech fallback when ElevenLabs is not configured.
+            Only the spoken word is sent; no browsing data is included.
+          </p>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-name"><code>https://aistudio.google.com/*</code></div>
+          <p class="perm-desc">
+            Used exclusively for the optional <strong>Auto Setup</strong> feature,
+            which guides you through creating a Gemini API key on Google AI Studio.
+            The Extension only activates on this page when you initiate the setup yourself,
+            and it closes the tab automatically once the key is captured.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="callout callout-info" style="margin-top:4px;">
+        <strong>Note on hardware detection:</strong> The Extension reads
+        <code>navigator.hardwareConcurrency</code> (CPU core count) locally and one-time only,
+        to automatically enable a Low Performance Mode on weaker devices for a smoother UI.
+        This value is never stored, transmitted, or used for fingerprinting.
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <div class="section-title-wrap">
+        <h2>Third-party services</h2>
+        <p class="section-sub">External tools and services we integrate with</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>Lanmma integrates with the following external API services. Each service receives only the minimum data required for its specific function, and <strong>none</strong> of these are used for analytics, advertising, or tracking:</p>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Service</th><th>Purpose</th><th>Data sent</th><th>Required?</th><th>Their policy</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Google Gemini API</strong></td>
+            <td>AI word analysis &amp; sentence translation</td>
+            <td>Clicked word + surrounding transcript excerpt (~1,200 chars max) + your chosen language. Sent using <em>your own</em> API key.</td>
+            <td><span class="tag tag-yes">Required</span></td>
+            <td><a href="https://ai.google.dev/terms" target="_blank">View ↗</a></td>
+          </tr>
+          <tr>
+            <td><strong>ElevenLabs API</strong></td>
+            <td>Premium text-to-speech pronunciation</td>
+            <td>The word or sentence to be spoken. Sent using <em>your own</em> ElevenLabs API key.</td>
+            <td><span class="tag tag-opt">Optional</span></td>
+            <td><a href="https://elevenlabs.io/privacy" target="_blank">View ↗</a></td>
+          </tr>
+          <tr>
+            <td><strong>Google Translate TTS</strong></td>
+            <td>Free text-to-speech fallback (when ElevenLabs is not configured)</td>
+            <td>The word or sentence to be spoken. No API key required.</td>
+            <td><span class="tag tag-opt">Fallback</span></td>
+            <td><a href="https://policies.google.com/privacy" target="_blank">View ↗</a></td>
+          </tr>
+          <tr>
+            <td><strong>Google AI Studio</strong></td>
+            <td>One-time optional Auto Setup — helps you create a Gemini API key</td>
+            <td>No data is sent <em>to</em> AI Studio by Lanmma. The Extension only reads the API key you generate from the page, saves it locally, and closes the tab automatically.</td>
+            <td><span class="tag tag-opt">Optional</span></td>
+            <td><a href="https://policies.google.com/privacy" target="_blank">View ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-info" style="margin-top:16px;">
+        The developer does <strong>not</strong> operate any backend server. All API calls go
+        directly from your browser to Google or ElevenLabs using your own credentials.
+        We are not responsible for the privacy practices of these third-party services
+        and encourage you to review their respective policies linked above.
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <div class="section-title-wrap">
+        <h2>Data storage & security</h2>
+        <p class="section-sub">Where your data lives and how it's protected</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>
+        All user preferences are stored <strong>locally on your device</strong> using Chrome's
+        <code>chrome.storage.local</code> API. This data is managed by Chrome and subject to
+        Chrome's own security model. It is automatically deleted when you uninstall the Extension.
+      </p>
+
+      <p>
+        API calls to Google Gemini and ElevenLabs are made over HTTPS directly from your browser.
+        Your API keys are stored in <code>chrome.storage.local</code>, which is sandboxed to the
+        Extension and inaccessible to websites or other extensions.
+        If you discover a security vulnerability, please contact us at
+        <a href="mailto:mohamed.saeed162005@gmail.com">mohamed.saeed162005@gmail.com</a>.
+      </p>
+
+      <div class="callout callout-info">
+        <strong>Data retention:</strong> All locally stored data (API keys, vocabulary library,
+        preferences) persists until you uninstall the Extension or clear it manually via
+        Chrome's settings (<code>chrome://extensions</code> → Lanmma → Clear data).
+        Since we operate no backend, there is no server-side data to delete.
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <div class="section-title-wrap">
+        <h2>Your rights</h2>
+        <p class="section-sub">Control over your data (GDPR, CCPA & general)</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>Regardless of your location, you have the following rights regarding your data:</p>
+      <ul class="checklist">
+        <li>
+          <span class="check-icon check-ok">✓</span>
+          <span><strong>Access</strong> — All stored data lives on your device. You can inspect it
+          directly via Chrome DevTools → Application → Storage → Extension Storage.</span>
+        </li>
+        <li>
+          <span class="check-icon check-ok">✓</span>
+          <span><strong>Deletion</strong> — Uninstalling Lanmma permanently deletes all locally stored
+          data (API keys, vocabulary library, preferences). Since we operate no backend,
+          there is no server-side data to delete.</span>
+        </li>
+        <li>
+          <span class="check-icon check-ok">✓</span>
+          <span><strong>Control over AI requests</strong> — You can stop all AI processing at any time
+          by removing your Gemini API key from the Extension settings or by disabling the Extension entirely.</span>
+        </li>
+        <li>
+          <span class="check-icon check-ok">✓</span>
+          <span><strong>No analytics to opt out of</strong> — We collect no usage statistics,
+          so there is nothing to disable.</span>
+        </li>
+      </ul>
+      <p style="margin-top: 12px;">
+        If you are located in the European Economic Area (EEA), you also have the right to lodge a
+        complaint with your local data protection authority.
+      </p>
+      <p>
+        For any privacy-related questions, contact us at
+        <a href="mailto:mohamed.saeed162005@gmail.com">mohamed.saeed162005@gmail.com</a>.
+        We will respond within 30 days.
+      </p>
+    </div>
+  </div>
+
+  <!-- 08 -->
+  <div class="section" id="s8">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <div class="section-title-wrap">
+        <h2>Children's privacy</h2>
+        <p class="section-sub">COPPA compliance</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>
+        The Extension is not directed to children under the age of <strong>13</strong> (or 16 in the EEA).
+        We do not knowingly collect personal information from children.
+      </p>
+      <p>
+        If you are a parent or guardian and believe your child has provided personal information
+        through the Extension, please contact us at
+        <a href="mailto:mohamed.saeed162005@gmail.com">mohamed.saeed162005@gmail.com</a>
+        and we will promptly delete such information.
+      </p>
+    </div>
+  </div>
+
+  <!-- 09 -->
+  <div class="section" id="s9">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <div class="section-title-wrap">
+        <h2>Changes to this policy</h2>
+        <p class="section-sub">How we notify you of updates</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes in the Extension,
+        legal requirements, or our practices. When we do:
+      </p>
+      <ul class="checklist">
+        <li><span class="check-icon check-ok">✓</span>The "Last updated" date at the top of this page will be revised.</li>
+        <li><span class="check-icon check-ok">✓</span>For significant changes, we will notify you via
+          a notice in the Chrome Web Store listing and/or a visible note in the extension popup.</li>
+      </ul>
+      <p style="margin-top:12px;">
+        Your continued use of the Extension after a policy update constitutes your acceptance
+        of the revised policy. If you do not agree, please uninstall the Extension.
+      </p>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="section" id="s10">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <div class="section-title-wrap">
+        <h2>Contact us</h2>
+        <p class="section-sub">Questions, requests, and concerns</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <p>
+        If you have any questions, concerns, or requests regarding this Privacy Policy
+        or the Extension's data practices, please reach out:
+      </p>
+      <div class="contact-card">
+        <div class="contact-avatar">✉️</div>
+        <div class="contact-info">
+          <p><strong>Developer</strong><br>Mohamed Saeed</p>
+          <p style="margin-top:8px;"><strong>Email</strong><br>
+            <a href="mailto:mohamed.saeed162005@gmail.com">mohamed.saeed162005@gmail.com</a></p>
+          <p style="margin-top:4px;"><strong>GitHub</strong><br>
+            <a href="https://github.com/MoSaeed450" target="_blank">github.com/MoSaeed450</a></p>
+          <p style="margin-top:4px;"><strong>Country / Region</strong><br>Egypt</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <div class="footer">
+    <span>© <span id="year"></span> Lanmma. All rights reserved.</span>
+    <span>Version 1.0 — April 2026</span>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
