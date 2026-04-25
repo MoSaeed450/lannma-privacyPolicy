@@ -513,8 +513,10 @@
             <td>
               Your Google Gemini API key (required) and ElevenLabs API key (optional) are stored
               locally using Chrome's <code>chrome.storage.local</code> API.
-              They are <strong>never</strong> transmitted to the developer or any third party other
-              than the respective API services (Google and ElevenLabs) when you actively use a feature.
+              These keys are only saved when you manually enter them or when you explicitly click 
+              the Copy button during the optional Auto Setup process. They are <strong>never</strong> 
+              transmitted to the developer or any third party other than the respective API 
+              services when you actively request an analysis.
             </td>
           </tr>
           <tr>
@@ -668,10 +670,11 @@
         <div class="perm-card">
           <div class="perm-name"><code>https://aistudio.google.com/*</code></div>
           <p class="perm-desc">
-            Used exclusively for the optional <strong>Auto Setup</strong> feature,
-            which guides you through creating a Gemini API key on Google AI Studio.
-            The Extension only activates on this page when you initiate the setup yourself,
-            and it closes the tab automatically once the key is captured.
+            Used exclusively for the optional <strong>Auto Setup</strong> feature. 
+            The Extension remains inactive on this page until you initiate the setup; it is 
+            designed to securely capture the API key only at the moment you click the 
+            Copy button in Google AI Studio, saving you from manual entry. The tab is 
+            closed automatically once your action confirms the setup is complete.
           </p>
         </div>
 
@@ -727,7 +730,9 @@
           <tr>
             <td><strong>Google AI Studio</strong></td>
             <td>One-time optional Auto Setup — helps you create a Gemini API key</td>
-            <td>No data is sent <em>to</em> AI Studio by Lanmma. The Extension only reads the API key you generate from the page, saves it locally, and closes the tab automatically.</td>
+            <td>No data is sent <em>to</em> AI Studio by Lanmma. The Extension simply assists by 
+                detecting when you click "Copy" on your generated key, at which point it 
+                securely transfers that key to your local extension settings for you.</td>
             <td><span class="tag tag-opt">Optional</span></td>
             <td><a href="https://policies.google.com/privacy" target="_blank">View ↗</a></td>
           </tr>
