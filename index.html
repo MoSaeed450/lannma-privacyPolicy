@@ -411,11 +411,11 @@
     <span class="hero-tag">Chrome Extension</span>
     <h1>Privacy Policy</h1>
     <div class="hero-meta">
-      <span>Last updated: <strong>April 25, 2026</strong></span>
+      <span>Last updated: <strong>May 3, 2026</strong></span>
       <span class="dot"></span>
-      <span>Effective date: <strong>April 25, 2026</strong></span>
+      <span>Effective date: <strong>May 3, 2026</strong></span>
       <span class="dot"></span>
-      <span>Version <strong>1.0</strong></span>
+      <span>Version <strong>1.0.1</strong></span>
     </div>
   </div>
 
@@ -513,10 +513,11 @@
             <td>
               Your Google Gemini API key (required) and ElevenLabs API key (optional) are stored
               locally using Chrome's <code>chrome.storage.local</code> API.
-              These keys are only saved when you manually enter them or when you explicitly click 
-              the Copy button during the optional Auto Setup process. They are <strong>never</strong> 
-              transmitted to the developer or any third party other than the respective API 
-              services when you actively request an analysis.
+              The Gemini key can also be saved automatically if you use the optional Auto Setup
+              feature — it is captured at the exact moment you click "Copy Key" in Google AI Studio
+              and is saved directly to local storage without ever passing through any server.
+              These keys are <strong>never</strong> transmitted to the developer or any third party
+              other than the respective API services when you actively request an analysis.
             </td>
           </tr>
           <tr>
@@ -606,14 +607,6 @@
 
       <div class="perm-grid">
 
-        <div class="perm-card">
-          <div class="perm-name"><code>activeTab</code></div>
-          <p class="perm-desc">
-            Allows the Extension to interact with the currently active YouTube tab
-            when you click the toggle button. Used to inject the caption overlay
-            and read the page URL to detect watch pages.
-          </p>
-        </div>
 
         <div class="perm-card">
           <div class="perm-name"><code>storage</code></div>
@@ -624,15 +617,6 @@
           </p>
         </div>
 
-        <div class="perm-card">
-          <div class="perm-name"><code>tabs</code></div>
-          <p class="perm-desc">
-            Used for three specific actions only:
-            (1) opening the one-time onboarding page after installation,
-            (2) opening Google AI Studio when you use the optional Auto Setup feature,
-            (3) navigating back to a saved video from your vocabulary library.
-          </p>
-        </div>
 
         <div class="perm-card">
           <div class="perm-name"><code>https://www.youtube.com/*</code></div>
@@ -670,11 +654,12 @@
         <div class="perm-card">
           <div class="perm-name"><code>https://aistudio.google.com/*</code></div>
           <p class="perm-desc">
-            Used exclusively for the optional <strong>Auto Setup</strong> feature. 
-            The Extension remains inactive on this page until you initiate the setup; it is 
-            designed to securely capture the API key only at the moment you click the 
-            Copy button in Google AI Studio, saving you from manual entry. The tab is 
-            closed automatically once your action confirms the setup is complete.
+            Used exclusively for the optional <strong>Auto Setup</strong> feature.
+            The Extension is inactive on this page unless you initiate setup via the onboarding.
+            It activates only when the URL contains <code>?lanmma_setup=true</code>, then it
+            shows a guide arrow and — only when you click the "Copy Key" button — reads your
+            newly created key directly from the page and saves it to local storage.
+            The tab is closed automatically 3.5 seconds after the key is captured.
           </p>
         </div>
 
@@ -729,10 +714,10 @@
           </tr>
           <tr>
             <td><strong>Google AI Studio</strong></td>
-            <td>One-time optional Auto Setup — helps you create a Gemini API key</td>
-            <td>No data is sent <em>to</em> AI Studio by Lanmma. The Extension simply assists by 
-                detecting when you click "Copy" on your generated key, at which point it 
-                securely transfers that key to your local extension settings for you.</td>
+            <td>One-time optional Auto Setup — guides you through creating a Gemini API key</td>
+            <td>No data is sent <em>to</em> AI Studio by Lanmma. The Extension activates only
+                when you initiate the setup and reads the key solely at the moment you click
+                "Copy Key", saving it directly to your local extension storage.</td>
             <td><span class="tag tag-opt">Optional</span></td>
             <td><a href="https://policies.google.com/privacy" target="_blank">View ↗</a></td>
           </tr>
@@ -907,7 +892,7 @@
   <!-- ── Footer ── -->
   <div class="footer">
     <span>© <span id="year"></span> Lanmma. All rights reserved.</span>
-    <span>Version 1.0 — April 2026</span>
+    <span>Version 1.0.1 — May 2026</span>
   </div>
 
 </div><!-- /page-wrap -->
