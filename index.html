@@ -411,11 +411,11 @@
     <span class="hero-tag">Chrome Extension</span>
     <h1>Privacy Policy</h1>
     <div class="hero-meta">
-      <span>Last updated: <strong>May 3, 2026</strong></span>
+      <span>Last updated: <strong>May 12, 2026</strong></span>
       <span class="dot"></span>
-      <span>Effective date: <strong>May 3, 2026</strong></span>
+      <span>Effective date: <strong>May 12, 2026</strong></span>
       <span class="dot"></span>
-      <span>Version <strong>1.0.1</strong></span>
+      <span>Version <strong>1.0.2</strong></span>
     </div>
   </div>
 
@@ -511,11 +511,11 @@
             <td><strong>API Keys (user-provided)</strong></td>
             <td><span class="tag tag-yes">✓ Yes</span></td>
             <td>
-              Your Google Gemini API key (required) and ElevenLabs API key (optional) are stored
+              Your Google Gemini or Groq API key (required) and ElevenLabs API key (optional) are stored
               locally using Chrome's <code>chrome.storage.local</code> API.
-              The Gemini key can also be saved automatically if you use the optional Auto Setup
-              feature — it is captured at the exact moment you click "Copy Key" in Google AI Studio
-              and is saved directly to local storage without ever passing through any server.
+              The AI provider keys can also be saved automatically if you use the optional Auto Setup
+              feature — captured at the exact moment you click "Copy Key" in Google AI Studio or Groq Console
+              and saved directly to local storage without ever passing through any server.
               These keys are <strong>never</strong> transmitted to the developer or any third party
               other than the respective API services when you actively request an analysis.
             </td>
@@ -534,9 +534,9 @@
             <td><span class="tag tag-opt">Processed</span></td>
             <td>
               When you click a word in the captions, the word and a short surrounding transcript
-              excerpt (up to ~1,200 characters) are sent to the <strong>Google Gemini API</strong>
+              excerpt (up to ~1,200 characters) are sent to your selected AI provider (<strong>Google Gemini</strong> or <strong>Groq</strong>)
               for analysis. This data is sent solely to generate a response and is subject to
-              <a href="https://ai.google.dev/terms" target="_blank">Google's API Terms of Service</a>.
+              their respective <a href="https://ai.google.dev/terms" target="_blank">Google Terms</a> or <a href="https://groq.com/terms-of-use/" target="_blank">Groq Terms</a>.
               The developer does not receive or store this data.
             </td>
           </tr>
@@ -575,7 +575,7 @@
       <ul class="checklist">
         <li><span class="check-icon check-ok">✓</span>To provide and operate the core features of the Extension (word analysis, translation, pronunciation)</li>
         <li><span class="check-icon check-ok">✓</span>To remember your preferences and saved vocabulary across browser sessions</li>
-        <li><span class="check-icon check-ok">✓</span>To send your clicked word and its transcript context to the Google Gemini API for AI analysis, using your own API key</li>
+        <li><span class="check-icon check-ok">✓</span>To send your clicked word and its transcript context to the selected AI Provider (Google Gemini or Groq) for AI analysis, using your own API key</li>
         <li><span class="check-icon check-ok">✓</span>To send a word to ElevenLabs or Google Translate for pronunciation, if you trigger the audio feature</li>
       </ul>
       <p style="margin-top:16px;">We explicitly <strong>do not</strong>:</p>
@@ -628,10 +628,10 @@
         </div>
 
         <div class="perm-card">
-          <div class="perm-name"><code>https://generativelanguage.googleapis.com/*</code></div>
+          <div class="perm-name"><code>https://generativelanguage.googleapis.com/*</code><br><code>https://api.groq.com/*</code></div>
           <p class="perm-desc">
             Required to send word analysis and translation requests directly from
-            your browser to the Google Gemini API using your own API key.
+            your browser to your selected AI provider (Google Gemini or Groq) using your own API key.
           </p>
         </div>
 
@@ -652,10 +652,10 @@
         </div>
 
         <div class="perm-card">
-          <div class="perm-name"><code>https://aistudio.google.com/*</code></div>
+          <div class="perm-name"><code>https://aistudio.google.com/*</code><br><code>https://console.groq.com/*</code></div>
           <p class="perm-desc">
             Used exclusively for the optional <strong>Auto Setup</strong> feature.
-            The Extension is inactive on this page unless you initiate setup via the onboarding.
+            The Extension is inactive on these pages unless you initiate setup via the onboarding.
             It activates only when the URL contains <code>?lanmma_setup=true</code>, then it
             shows a guide arrow and — only when you click the "Copy Key" button — reads your
             newly created key directly from the page and saves it to local storage.
@@ -692,11 +692,11 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Google Gemini API</strong></td>
+            <td><strong>Google Gemini or Groq API</strong></td>
             <td>AI word analysis &amp; sentence translation</td>
             <td>Clicked word + surrounding transcript excerpt (~1,200 chars max) + your chosen language. Sent using <em>your own</em> API key.</td>
             <td><span class="tag tag-yes">Required</span></td>
-            <td><a href="https://ai.google.dev/terms" target="_blank">View ↗</a></td>
+            <td><a href="https://ai.google.dev/terms" target="_blank">Google ↗</a> | <a href="https://groq.com/terms-of-use/" target="_blank">Groq ↗</a></td>
           </tr>
           <tr>
             <td><strong>ElevenLabs API</strong></td>
@@ -713,13 +713,13 @@
             <td><a href="https://policies.google.com/privacy" target="_blank">View ↗</a></td>
           </tr>
           <tr>
-            <td><strong>Google AI Studio</strong></td>
-            <td>One-time optional Auto Setup — guides you through creating a Gemini API key</td>
-            <td>No data is sent <em>to</em> AI Studio by Lanmma. The Extension activates only
+            <td><strong>Google AI Studio & Groq Console</strong></td>
+            <td>One-time optional Auto Setup — guides you through creating an API key</td>
+            <td>No data is sent <em>to</em> these sites by Lanmma. The Extension activates only
                 when you initiate the setup and reads the key solely at the moment you click
                 "Copy Key", saving it directly to your local extension storage.</td>
             <td><span class="tag tag-opt">Optional</span></td>
-            <td><a href="https://policies.google.com/privacy" target="_blank">View ↗</a></td>
+            <td><a href="https://policies.google.com/privacy" target="_blank">Google ↗</a> | <a href="https://groq.com/privacy-policy" target="_blank">Groq ↗</a></td>
           </tr>
         </tbody>
       </table>
@@ -750,7 +750,7 @@
       </p>
 
       <p>
-        API calls to Google Gemini and ElevenLabs are made over HTTPS directly from your browser.
+        API calls to Google Gemini, Groq, and ElevenLabs are made over HTTPS directly from your browser.
         Your API keys are stored in <code>chrome.storage.local</code>, which is sandboxed to the
         Extension and inaccessible to websites or other extensions.
         If you discover a security vulnerability, please contact us at
@@ -792,7 +792,7 @@
         <li>
           <span class="check-icon check-ok">✓</span>
           <span><strong>Control over AI requests</strong> — You can stop all AI processing at any time
-          by removing your Gemini API key from the Extension settings or by disabling the Extension entirely.</span>
+          by removing your API keys from the Extension settings or by disabling the Extension entirely.</span>
         </li>
         <li>
           <span class="check-icon check-ok">✓</span>
@@ -892,7 +892,7 @@
   <!-- ── Footer ── -->
   <div class="footer">
     <span>© <span id="year"></span> Lanmma. All rights reserved.</span>
-    <span>Version 1.0.1 — May 2026</span>
+    <span>Version 1.0.2 — May 2026</span>
   </div>
 
 </div><!-- /page-wrap -->
