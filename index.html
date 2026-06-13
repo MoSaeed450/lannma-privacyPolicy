@@ -411,11 +411,11 @@
     <span class="hero-tag">Chrome Extension</span>
     <h1>Privacy Policy</h1>
     <div class="hero-meta">
-      <span>Last updated: <strong>May 15, 2026</strong></span>
+      <span>Last updated: <strong>June 13, 2026</strong></span>
       <span class="dot"></span>
-      <span>Effective date: <strong>May 15, 2026</strong></span>
+      <span>Effective date: <strong>June 13, 2026</strong></span>
       <span class="dot"></span>
-      <span>Version <strong>1.0.3</strong></span>
+      <span>Version <strong>1.0.4</strong></span>
     </div>
   </div>
 
@@ -458,8 +458,8 @@
       <p>
         <strong>Lanmma</strong> is a Chrome browser extension developed by
         <strong>Mohamed Saeed</strong>. Its primary purpose is to help users learn languages
-        naturally from YouTube by clicking any word in the video captions to receive
-        instant AI-powered translation, contextual analysis, synonyms, usage examples, and pronunciation.
+        naturally across the web by clicking any word in YouTube video captions or selecting text on any webpage to receive
+        instant AI-powered translation, deep dive contextual analysis, synonyms, usage examples, and pronunciation.
       </p>
       <p>
         This Privacy Policy applies to the Lanmma Extension. By installing or using the Extension, you agree to
@@ -503,8 +503,8 @@
             <td>
               The Extension does not store or transmit your browsing history.
               It reads the URL of the currently active tab <em>only</em> to detect whether you are
-              on a YouTube watch page (<code>youtube.com/watch</code>), and this check is performed
-              locally — no URL data is ever sent anywhere.
+              on a YouTube watch page (<code>youtube.com/watch</code>) or to save the source URL and title of the text you analyze
+              for your local vocabulary library. This check is performed locally — no browsing history is ever sent anywhere.
             </td>
           </tr>
           <tr>
@@ -530,11 +530,11 @@
             </td>
           </tr>
           <tr>
-            <td><strong>Video transcript &amp; clicked words</strong></td>
+            <td><strong>Selected text &amp; contextual excerpts</strong></td>
             <td><span class="tag tag-opt">Processed</span></td>
             <td>
-              When you click a word in the captions, the word and a short surrounding transcript
-              excerpt (up to ~1,200 characters) are sent to your selected AI provider (<strong>Google Gemini</strong> or <strong>Groq</strong>)
+              When you click a word in YouTube captions or use the Universal Selection feature on any webpage, the text and a short surrounding
+              excerpt (up to ~5,000 characters) are sent to your selected AI provider (<strong>Google Gemini</strong> or <strong>Groq</strong>)
               for analysis. This data is sent solely to generate a response and is subject to
               their respective <a href="https://ai.google.dev/terms" target="_blank">Google Terms</a> or <a href="https://groq.com/terms-of-use/" target="_blank">Groq Terms</a>.
               The developer does not receive or store this data.
@@ -573,9 +573,9 @@
     <div class="section-body">
       <p>Any data that is stored or processed is used <strong>only</strong> for the following purposes:</p>
       <ul class="checklist">
-        <li><span class="check-icon check-ok">✓</span>To provide and operate the core features of the Extension (word analysis, translation, pronunciation)</li>
-        <li><span class="check-icon check-ok">✓</span>To remember your preferences and saved vocabulary across browser sessions</li>
-        <li><span class="check-icon check-ok">✓</span>To send your clicked word and its transcript context to the selected AI Provider (Google Gemini or Groq) for AI analysis, using your own API key</li>
+        <li><span class="check-icon check-ok">✓</span>To provide and operate the core features of the Extension (word analysis, translation, pronunciation) on YouTube and other webpages</li>
+        <li><span class="check-icon check-ok">✓</span>To remember your preferences and saved vocabulary (including source URLs) across browser sessions</li>
+        <li><span class="check-icon check-ok">✓</span>To send your selected text and its surrounding context to the selected AI Provider (Google Gemini or Groq) for AI analysis, using your own API key</li>
         <li><span class="check-icon check-ok">✓</span>To send a word to ElevenLabs or Google Translate for pronunciation, if you trigger the audio feature</li>
       </ul>
       <p style="margin-top:16px;">We explicitly <strong>do not</strong>:</p>
@@ -607,6 +607,14 @@
 
       <div class="perm-grid">
 
+
+        <div class="perm-card">
+          <div class="perm-name"><code>activeTab</code></div>
+          <p class="perm-desc">
+            Required for the Universal Selection feature to read the text you select on any webpage
+            so it can be analyzed. It only activates on the current tab when you explicitly select text or use the extension.
+          </p>
+        </div>
 
         <div class="perm-card">
           <div class="perm-name"><code>storage</code></div>
@@ -694,7 +702,7 @@
           <tr>
             <td><strong>Google Gemini or Groq API</strong></td>
             <td>AI word analysis &amp; sentence translation</td>
-            <td>Clicked word + surrounding transcript excerpt (~1,200 chars max) + your chosen language. Sent using <em>your own</em> API key.</td>
+            <td>Selected text + surrounding excerpt (~5,000 chars max) + your chosen language. Sent using <em>your own</em> API key.</td>
             <td><span class="tag tag-yes">Required</span></td>
             <td><a href="https://ai.google.dev/terms" target="_blank">Google ↗</a> | <a href="https://groq.com/terms-of-use/" target="_blank">Groq ↗</a></td>
           </tr>
@@ -892,7 +900,7 @@
   <!-- ── Footer ── -->
   <div class="footer">
     <span>© <span id="year"></span> Lanmma. All rights reserved.</span>
-    <span>Version 1.0.2 — May 2026</span>
+    <span>Version 1.0.4 — June 2026</span>
   </div>
 
 </div><!-- /page-wrap -->
